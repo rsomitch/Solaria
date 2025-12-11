@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Solarian Blog</title>
+    <style>
+        body { font-family: sans-serif; max-width: 1200px; margin: auto; padding: 20px; }
+        .container { background-color:rgb(42, 42, 42); padding: 20px; border-radius: 8px; }
+        h1, h2 { color: white; }
+        .post-form, .post-item { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 5px; color: white; }
+        input[type="text"], textarea { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 10px; box-sizing: border-box; }
+        button { padding: 10px 15px; cursor: pointer; margin-right: 5px; }
+        .delete-btn { background-color: #dc3545; color: white; border: none; }
+        .edit-btn { background-color: #007bff; color: white; border: none; }
+        .save-edit-btn { background-color: #28a745; color: white; border: none; }
+        .post-content { margin-bottom: 10px; color: white;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The Solarian Blog</h1>
+        
+        <div class="post-form" id="postFormSection">
+            <h2>New Post</h2>
+            <input type="hidden" id="postId" value="">
+            <input type="text" id="postTitle" placeholder="Enter post title">
+            <textarea id="postContent" rows="14" placeholder="Enter post content"></textarea>
+            <button onclick="savePost()" id="submitButton">Create Post</button>
+        </div>
+
+        <div class="posts-list" id="postsList">
+            <h2>Latest Posts</h2>
+            <!-- Posts will be rendered here by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', renderPosts);
+
+        function getPosts() {
+            const postsJson = localStorage.getItem('blogPosts');
+            return postsJson ? JSON.parse(postsJson) : [];
+        }
+
+        function savePosts(posts) {
+            localStorage.setItem('blogPosts', JSON.stringify(posts));
+        }
+
+        function renderPosts() {
+            const postsListElement = document.getElementById('postsList');
+            postsListElement.innerHTML = '<h2>Latest Posts</h2>'; // Clear existing list
+            const posts = getPosts();
+
+            posts.forEach(post => {
+                const postItem = document.createElement('div');
+                postItem.className = 'post-item';
+                postItem.innerHTML = `
+                    <h3>${post.title}</h3>
+                    <p class="post-content">${post.content}</p>
+                    <button class="edit-btn" onclick="editPost('${post.id}')">Edit</button>
+                    <button class="delete-btn" onclick="deletePost('${post.id}')">Delete</button>
+                `;
+                postsListElement.appendChild(postItem);
+            });
+        }
+
+        function savePost() {
+            const id = document.getElementById('postId').value;
+            const title = document.getElementById('postTitle').value;
+            const content = document.getElementById('postContent').value;
+
+            if (!title || !content) return;
+
+            let posts = getPosts();
+
+            if (id) {
+                // Update existing post
+                const index = posts.findIndex(p => p.id === id);
+                if (index > -1) {
+                    posts[index].title = title;
+                    posts[index].content = content;
+                }
+                document.getElementById('submitButton').textContent = 'Create Post';
+                document.getElementById('postId').value = '';
+            } else {
+                // Create new post
+                const newPost = {
+                    id: Date.now().toString(), // Use timestamp as a simple unique ID
+                    title,
+                    content
+                };
+                posts.unshift(newPost); // Add to the beginning
+            }
+
+            savePosts(posts);
+            renderPosts();
+            clearForm();
+        }
+
+        function editPost(id) {
+            const posts = getPosts();
+            const post = posts.find(p => p.id === id);
+
+            if (post) {
+                document.getElementById('postId').value = post.id;
+                document.getElementById('postTitle').value = post.title;
+                document.getElementById('postContent').value = post.content;
+                document.getElementById('submitButton').textContent = 'Save Changes';
+                window.scrollTo(0, 0); // Scroll to form
+            }
+        }
+
+        function deletePost(id) {
+            let posts = getPosts();
+            posts = posts.filter(p => p.id !== id);
+            savePosts(posts);
+            renderPosts();
+            clearForm();
+        }
+
+        function clearForm() {
+            document.getElementById('postId').value = '';
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            document.getElementById('submitButton').textContent = 'Create Post';
+        }
+    </script>
+
+<footer>
+    <%- include("partials/footer.ejs")%>
+</footer>
+
+</body>
+</html>

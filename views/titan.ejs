@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Guide: Terraformed Titan</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 1200px; margin: auto; padding: 20px; background-color: #f4f4f4; color: #333; }
+        h1, h2, h3 { color: #000; }
+        .guide-container { background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .section { margin-bottom: 20px; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>    
+    <%- include("partials/header.ejs")%>
+    <div class="guide-container">
+        <h1>A Concise Travel Guide to Titan</h1>
+        <p>Welcome to Titan, Saturn’s largest moon, transformed into the "Water World of the Outer Rim." Experience dense, breathable air, vast methane seas now mixed with engineered water, and a unique, orange-hued atmospheric light.</p>
+        <img src="assets/images/Titan.png" class="card-img-top" alt="flower.jpg" height="300px" width="300px">
+
+        <div class="section">
+            <h2>Getting There</h2>
+            <p><strong>Primary Port:</strong> Kraken Mare Spaceport (KMS), the largest port in the Saturnian system.</p>
+            <p><strong>Transit Time:</strong> A significant journey, approximately 33 days from Earth depending on trajectory and propulsion technology.</p>
+            <p><strong>Entry Requirements:</strong> Valid Outer-System Passport, certification of low-gravity water survival training, and proof of comprehensive travel insurance covering extended stays.</p>
+        </div>
+
+        <div class="section">
+            <h2>Key Locations & Attractions</h2>
+            <ul>
+                <li><strong>Kraken Mare & Ligeia Mare:</strong> The main attractions. These massive bodies of liquid are now hybrid H₂O/methane oceans, safe for engineered boating and even swimming with the right gear. Guided tours showcase unique aquatic flora.</li>
+                <li><strong>Cassini City (Capital):</strong> Located on the shore of Kraken Mare, the capital city is a bustling hub of science and commerce, featuring dome-less parks, markets, and atmospheric research centers.</li>
+                <li><strong>The Dunes of Xanadu:</strong> Vast desert regions near the equator, now stabilized and developed into unique hiking and low-gravity ATV areas. The silica sand dunes are mesmerizing.</li>
+                <li><strong>Mount Doom (Doom Mons):</strong> The highest peak on Titan offers a challenging low-gravity climb with unparalleled views of the cloud deck and Saturn itself.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Accommodation & Dining</h2>
+            <p><strong>Accommodation:</strong> Unique options abound, from floating houseboats on the methane seas to lakeside villas in Cassini City and functional outposts in the Xanadu dunes.</p>
+            <p><strong>Dining:</strong> Cuisine focuses heavily on specialized aquaculture and engineered marine life. The atmosphere's unique chemistry allows for exotic, localized fermentation processes. Try the locally distilled "Methane Moonshine" (safe, synthesized ethanol equivalent).</p>
+        </div>
+
+        <div class="section">
+            <h2>Practical Information & Tips</h2>
+            <ul>
+                <li><strong>Currency:</strong> Credits (CR), standard in the outer planets. Saturnian local credit chips are also widely accepted.</li>
+                <li><strong>Gravity:</strong> ~0.999 g. You can almost fly here. The low gravity combined with the dense atmosphere makes movement effortless but requires care to avoid overshooting your destination.</li>
+                <li><strong>Weather & Atmosphere:</strong> The atmosphere is thick and breathable (engineered nitrogen/oxygen mix), but the surface temperature is extremely cold (around -179°C before terraforming, now a managed 10-15°C range). Waterproof outer gear is a necessity for surface activities due to constant drizzle and high humidity.</li>
+                <li><strong>Health & Safety:</strong> Titan's dense atmosphere naturally blocks most harmful solar/cosmic radiation. The main concerns are temperature regulation and the potential for atmospheric chemical instability in undeveloped areas. Stick to established travel paths.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>Enjoy your journey to the Orange Moon of Saturn!</h2>
+        </div>
+    </div>
+</body>
+</html>
